@@ -6,6 +6,8 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_USER: ${DB_USER}
       POSTGRES_DB: ${DB_NAME}
+      MB_DB_PASS: ${MB_DB_PASS}             # init-mb.sh uses this on setup
+      MB_READONLY_PASS: ${MB_READONLY_PASS} # init-mb.sh uses this on setup
     ports:
       - "5432:5432"
     volumes:
