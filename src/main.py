@@ -13,7 +13,7 @@ if env_path.exists():
 
 # Database configuration
 if check_is_running_in_docker():
-    TARGET_DIR = os.getenv('DATA_DIR', '../data')
+    TARGET_DIR = os.getenv('DATA_DIR')
     DB_CONFIG = {
         'host': os.getenv('DB_HOST', 'localhost'),  # Uses 'postgres' in Docker, 'localhost' locally
         'port': int(os.getenv('DB_PORT', 5432)),
@@ -39,7 +39,7 @@ def main() ->None:
     
     # Transform
     source_data_path = f'{TARGET_DIR}/pokemon_data.json'
-    transform_data(source_path=source_data_path,target_directory='../data')
+    transform_data(source_path=source_data_path,target_directory=TARGET_DIR)
     
     # Load to Postgres
     conn = psycopg2.connect(**DB_CONFIG)
@@ -48,7 +48,7 @@ def main() ->None:
     load_to_postgres(conn, TARGET_DIR)
     
     # TODO: Need to close the connection
-    print("main: Metabase is available at: http://localhost:3000")
+    print("main: Data updated. Metabase is available at: http://localhost:3000")
 
 
 if __name__ == "__main__":

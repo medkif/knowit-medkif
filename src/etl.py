@@ -54,8 +54,8 @@ def fetch_pokemon_data(pokemon_urls:list[str],target_directory:str)->str:
 
         # Print information every 100th iteration.
         if iter%100==0 and iter!=0: 
-            print(f"function: {iter}: Fetching {url}")
-            print(f"function: {iter}: sleeping {sleep_time} seconds for fair use!")
+            print(f"fetch_pokemon_data: {iter}: Fetching {url}")
+            print(f"fetch_pokemon_data: {iter}: sleeping {sleep_time} seconds for fair use!")
             time.sleep(sleep_time) 
 
         response = make_api_call(url=url)
@@ -99,7 +99,8 @@ def transform_data(source_path:str,target_directory:str)->None:
     unique_types = {}
 
     for i,row in enumerate(data):
-        print(f"Transforming row {i+1}")
+        if i%100==0 and i!=0: 
+            print(f"transform_data: Transforming row {i+1}")
 
         # pokemon (dim)
         dim_pokemon.append({
@@ -151,13 +152,13 @@ def transform_data(source_path:str,target_directory:str)->None:
     df_pokemon_stat = pd.DataFrame(fact_pokemon_stat)
 
     # Print to stdout
-    print("\n--- POKEMON DIMENSION ---\n")
+    print("\ntransform_data: --- POKEMON DIMENSION ---\n")
     print(df_pokemon)
-    print("\n--- TYPE DIMENSION ---\n")
+    print("\ntransform_data: --- TYPE DIMENSION ---\n")
     print(df_type)
-    print("\n--- POKEMON_TYPE BRIDGE ---\n")
+    print("\ntransform_data: --- POKEMON_TYPE BRIDGE ---\n")
     print(df_pokemon_type)
-    print("\n--- POKEMON_STAT FACT ---\n")
+    print("\ntransform_data: --- POKEMON_STAT FACT ---\n")
     print(df_pokemon_stat)
 
     # Save to local directory
