@@ -1,6 +1,7 @@
 #!/bin/bash
 set -e
 
+# Cron schedule reads from .env but defaults to 1 AM if not present otherwise
 CRON_SCHEDULE=${CRON_SCHEDULE:-"0 1 * * *"}
 
 # create cron job file:
