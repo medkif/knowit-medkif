@@ -1,4 +1,5 @@
 import os
+from datetime import datetime
 from pathlib import Path
 import psycopg2
 from dotenv import load_dotenv
@@ -32,6 +33,7 @@ else:
     }
 
 def main() ->None:
+    print(f"main: Running main at {datetime.now()}")
 
     # Extract
     pokemon_urls = fetch_pokemon_urls()

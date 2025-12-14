@@ -48,7 +48,7 @@ services:
       - .env
     volumes:
       - ./data:/app/data  # Link local data folder to the one in the container under /app
-    restart: no #unless-stopped
+    restart: unless-stopped
 
 volumes:
   pgdata:
