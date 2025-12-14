@@ -51,9 +51,9 @@ As BI tool I went with Metabase, which is a open-source tool for building dashbo
 6. Launch the BI open-source tool Metabase to create nice and shiny dashboards for NerdFactsAreFun.
     - Access Metabase at: http://localhost:3000
     - First time you will need to create an account and connect to the postgres database. The settings in the setup require values like
-    - All dashboards, questions, connection setups get saved in the container volume pgdata as specified in the docker compose file.
-    - If you want to start everything from scratch, just run
+    - All dashboards, questions, connection setups get saved in the container volume `pgdata` as specified in the docker compose file.
+7. If you want to start everything from scratch, just run
 
     ```
-    docker compose down metabase -v
+    docker compose down -v
     ```
