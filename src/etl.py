@@ -13,10 +13,9 @@ def make_api_call(url:str,header = None, param =None)->any:
         response = requests.get(url=url, headers=header, params=param)
     except Exception as e:
         print(f"make_api_call: ERROR when sending API request to {url}: {e}")
-    
+        raise e
     if not response.ok:
-        print(f"make_api_call: Response code for {url}: {response.status_code}")
-
+        print('make_api_call: WARNING: Response code returned not ok. Code: ',response.status_code)
     return response
 
 def fetch_pokemon_urls()->list[str]:
@@ -88,7 +87,10 @@ def fetch_pokemon_data(pokemon_urls:list[str],target_directory:str)->str:
 # Transformations of data
 def transform_data(source_path:str,target_directory:str)->None:
     """transform_data: takes in the source path to the raw data and makes
-    transformations to conform data to data model."""
+    transformations to conform data to data model.
+    
+    TODO: Use something like Polars for cozy dataframe API.
+    """
     data = read_data(filename=source_path)
 
     # Initialize lists for each table
@@ -128,7 +130,7 @@ def transform_data(source_path:str,target_directory:str)->None:
         # pokemon_type (bridge)
         bridge_pokemon_type.append({
             'pokemon_id': row['id'],
-            'type_id': type_id,
+            'type_id': type_id, # Bug, takes only latest type_id
             'slot': type_info['slot']
         })
     
@@ -168,8 +170,10 @@ def transform_data(source_path:str,target_directory:str)->None:
     write_local_file(f'{target_directory}/pokemon_stat_fact.csv',df_pokemon_stat)
 
 def create_tables(conn:psycopg2.extensions.connection)->None:
-    """create_tables: takes in open connection to postgresql db and creates tables.
-        NOTE: Drops existing tables and recreates them."""
+    """
+    create_tables: takes in open connection to postgresql db and creates tables.
+    NOTE: Drops existing tables and recreates them.
+    """
     cursor = conn.cursor()
     
     # Drop existing tables

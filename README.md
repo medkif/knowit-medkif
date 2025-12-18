@@ -1,6 +1,5 @@
-# knowit-medkif
-Turn in assignment for Knowit Gbg.
-
+# Pokemon Fetcher
+Goal: Practice using local tools, containerization and open-source tooling for BI.
 ## Prerequisites
 Download docker desktop on your device https://www.docker.com/products/docker-desktop/
 

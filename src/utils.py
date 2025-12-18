@@ -8,7 +8,7 @@ def check_is_running_in_docker()->bool:
     """Check if code is running inside a Docker container"""
     is_running_in_docker = os.path.exists('/.dockerenv')
     if is_running_in_docker:
-        print(f"check_is_running_in_docker: Running in docker!")
+        print("check_is_running_in_docker: Running in docker!")
     else:
         print("check_is_running_in_docker: Running locally!")
     return is_running_in_docker
@@ -20,6 +20,7 @@ def read_data(filename:str)->any:
             data = json.load(fp)
     except Exception as e:
         print(f"read_data: ERROR reading file {filename}: {e}")
+        raise e
     print(f'read_data: returning data with type {type(data)} ...')
     return data
 
@@ -44,3 +45,4 @@ def write_local_file(filename:str,content:any)->None:
             print('write_local_file: Nothing gets written!')
     except Exception as e:
         print(f"write_local_file: ERROR writing file to {filename}: {e}")
+        raise e
