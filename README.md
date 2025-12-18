@@ -1,5 +1,7 @@
 # Pokemon Fetcher
-Goal: Practice using local tools, containerization and open-source tooling for BI.
+Pokemon Fetcher is a solution that fetches data from PokeApi and loads it into a containerized PostgreSQL database, allowing visualizations to be build in the open-source tool Metabase.
+## Goal
+Practice using local tools, containerization and open-source tooling for BI.
 ## Prerequisites
 Download docker desktop on your device https://www.docker.com/products/docker-desktop/
 
@@ -28,7 +30,7 @@ As BI tool I went with Metabase, which is a open-source tool for building dashbo
     cp .env.example .env 
     ```
 3. Edit the .env file where needed.
-4. Give execute rights to metabase-postgres initialization file and also to the cron job specification.
+4. Give execute rights to metabase-postgres initialization file.
     ```
     chmod +x init-metabase/init-mb.sh
     ```
